@@ -159,34 +159,37 @@ export default function Navbar({ locale, dict }: NavbarProps) {
                 )}
               </div>
 
-              <button
-                type="button"
-                className="md:hidden grid h-10 w-10 place-items-center rounded-md border border-[var(--border)] bg-[var(--surface)]"
-                aria-label={mobileMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
-                aria-expanded={mobileMenuOpen}
-                onClick={() => setMobileMenuOpen((v) => !v)}
-              >
-                <span className="sr-only">
-                  {mobileMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
-                </span>
-                <div className="relative h-3.5 w-5">
-                  <span
-                    className={`absolute left-0 top-0 h-0.5 w-full bg-[var(--text)] transition ${
-                      mobileMenuOpen ? "top-1.5 rotate-45" : ""
-                    }`}
-                  />
-                  <span
-                    className={`absolute left-0 top-1.5 h-0.5 w-full bg-[var(--text)] transition ${
-                      mobileMenuOpen ? "opacity-0" : ""
-                    }`}
-                  />
-                  <span
-                    className={`absolute left-0 top-3 h-0.5 w-full bg-[var(--text)] transition ${
-                      mobileMenuOpen ? "top-1.5 -rotate-45" : ""
-                    }`}
-                  />
-                </div>
-              </button>
+              <div className="flex items-center gap-2 md:hidden">
+                <ThemeToggle />
+                <button
+                  type="button"
+                  className="grid h-10 w-10 place-items-center rounded-md border border-[var(--border)] bg-[var(--surface)]"
+                  aria-label={mobileMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
+                  aria-expanded={mobileMenuOpen}
+                  onClick={() => setMobileMenuOpen((v) => !v)}
+                >
+                  <span className="sr-only">
+                    {mobileMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
+                  </span>
+                  <div className="relative h-3.5 w-5">
+                    <span
+                      className={`absolute left-0 top-0 h-0.5 w-full bg-[var(--text)] transition ${
+                        mobileMenuOpen ? "top-1.5 rotate-45" : ""
+                      }`}
+                    />
+                    <span
+                      className={`absolute left-0 top-1.5 h-0.5 w-full bg-[var(--text)] transition ${
+                        mobileMenuOpen ? "opacity-0" : ""
+                      }`}
+                    />
+                    <span
+                      className={`absolute left-0 top-3 h-0.5 w-full bg-[var(--text)] transition ${
+                        mobileMenuOpen ? "top-1.5 -rotate-45" : ""
+                      }`}
+                    />
+                  </div>
+                </button>
+              </div>
             </nav>
 
             {mobileMenuOpen && (
@@ -205,7 +208,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
                       {item.label}
                     </a>
                   ))}
-                  <div className="flex items-center justify-between gap-3 px-3 pt-2">
+                  <div className="flex items-center justify-between gap-3 px-3 pt-3 border-t border-[var(--border)] mt-2">
                     <div className="lang-switch">
                       <Link href={trHref} className={locale === "tr" ? "active" : ""} hrefLang="tr">
                         TR

@@ -97,8 +97,12 @@ const en: Dictionary = {
     message: "Your message",
     send: "Send",
     sending: "Sending…",
-    success: "Thanks — I’ll get back to you soon.",
+    success: "Thanks — your message reached me. I’ll get back to you soon.",
+    error: "Couldn’t send. Try emailing me directly.",
     emailCta: "Send email",
+    copyEmail: "Copy",
+    copied: "Copied",
+    directMail: "Email me",
   },
   footer: {
     rights: "Software Engineer",

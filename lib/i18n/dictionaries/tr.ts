@@ -83,7 +83,11 @@ export type Dictionary = {
     send: string;
     sending: string;
     success: string;
+    error: string;
     emailCta: string;
+    copyEmail: string;
+    copied: string;
+    directMail: string;
   };
   footer: {
     rights: string;
@@ -188,8 +192,12 @@ const tr: Dictionary = {
     message: "Mesajınız",
     send: "Gönder",
     sending: "Gönderiliyor…",
-    success: "Teşekkürler — en kısa sürede dönüş yapacağım.",
+    success: "Teşekkürler — mesajın bana ulaştı. En kısa sürede dönüş yapacağım.",
+    error: "Gönderilemedi. Doğrudan e-posta ile yazmayı dene.",
     emailCta: "E-posta gönder",
+    copyEmail: "Kopyala",
+    copied: "Kopyalandı",
+    directMail: "Doğrudan yaz",
   },
   footer: {
     rights: "Yazılım Mühendisi",
