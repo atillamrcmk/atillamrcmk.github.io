@@ -10,6 +10,17 @@ export type LocalizedStringList = {
   en: string[];
 };
 
+export interface ProjectShot {
+  src: string;
+  caption: LocalizedString;
+}
+
+/** Ölçülmüş bir sonuç. Kaynağı projenin kendi deposundaki ölçüm belgesidir. */
+export interface ProjectHighlight {
+  value: LocalizedString;
+  label: LocalizedString;
+}
+
 export interface Project {
   slug: string;
   title: LocalizedString;
@@ -17,13 +28,14 @@ export interface Project {
   description: LocalizedString;
   githubRepo?: string;
   githubUrl?: string;
-  liveUrl?: string;
   featured: boolean;
   featuredOrder?: number;
-  categories: string[];
+  categories: LocalizedStringList;
   technologies: string[];
   image?: string;
-  gallery?: string[];
+  imageCaption?: LocalizedString;
+  gallery?: ProjectShot[];
+  highlights?: ProjectHighlight[];
   problem?: LocalizedString;
   solution?: LocalizedString;
   features?: LocalizedStringList;
@@ -47,261 +59,493 @@ export function tList(value: LocalizedStringList | undefined, locale: Locale): s
 
 export const projects: Project[] = [
   {
-    slug: "kkds",
-    title: {
-      tr: "Kurul Karar Destek Sistemi",
-      en: "Board Decision Support System",
-    },
+    slug: "aksis",
+    title: { tr: "AKSİS", en: "AKSIS" },
     shortDescription: {
-      tr: "Kurumsal değerlendirme süreçlerinde kayıt, analiz ve erken uyarı mekanizmalarını tek bir masaüstü sistemde bir araya getiren karar destek uygulaması.",
-      en: "A desktop decision-support application that combines recording, analysis, and early-warning mechanisms for institutional evaluation workflows.",
+      tr: "Sesli ve görüntülü görüşmelerin teknik sağlığını gerçek ölçümlerle izleyen platform.",
+      en: "A platform that tracks the technical health of voice and video calls using real measurements.",
     },
     description: {
-      tr: "Bağımsız bir yazılım mühendisliği çalışması olarak geliştirilen masaüstü karar destek sistemi. Değerlendirme kayıtlarını yapılandırır, göstergeleri görselleştirir ve risk sinyallerini tek ekranda toplar.",
-      en: "An independent software engineering project: a desktop decision-support system that structures evaluation records, visualizes indicators, and consolidates risk signals in one place.",
+      tr: "AKSİS iki uç arasında gerçek bir WebRTC görüşmesi kurar. Ağ, ses ve görüntü ölçümlerini saniyede bir toplar, canlı gösterir ve oturum sonunda özetler.",
+      en: "AKSIS sets up a real WebRTC call between two endpoints, collects network, audio and video metrics once a second, shows them live and summarises them when the session ends.",
     },
+    githubRepo: "atillamrcmk/AKSIS",
     featured: true,
     featuredOrder: 1,
     independent: true,
-    categories: ["Desktop", "Decision Support", "Data Visualization"],
-    technologies: ["C#", ".NET", "SQL Server", "WinForms"],
-    image: "/kkds.png",
-    gallery: ["/kkds.png"],
+    categories: { tr: ["Web", "Gerçek zamanlı"], en: ["Web", "Real-time"] },
+    technologies: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "WebRTC"],
+    image: "/projects/aksis-oturum.webp",
+    imageCaption: {
+      tr: "Canlı oturum ekranı. Sentetik test görüntüsü, örnek terminal adları.",
+      en: "Live session view. Synthetic test media, sample terminal names.",
+    },
+    gallery: [
+      {
+        src: "/projects/aksis-laboratuvar.webp",
+        caption: { tr: "Sentetik kaynakla iki uçlu test görüşmesi", en: "Two-endpoint test call with a synthetic source" },
+      },
+      {
+        src: "/projects/aksis-operasyon.webp",
+        caption: { tr: "Operasyon merkezi", en: "Operations centre" },
+      },
+    ],
+    highlights: [
+      {
+        value: { tr: "134 ms", en: "134 ms" },
+        label: {
+          tr: "100 sanal uçta verinin panele ulaşma süresi (p95, tek bilgisayar)",
+          en: "for data to reach the dashboard with 100 virtual endpoints (p95, single machine)",
+        },
+      },
+      {
+        value: { tr: "73", en: "73" },
+        label: { tr: "geçen otomatik test: sunucu, arayüz ve uçtan uca", en: "automated tests passing: server, UI and end-to-end" },
+      },
+    ],
     problem: {
-      tr: "Değerlendirme ve karar süreçleri dağınık kayıtlara ve manuel takibe dayanıyordu; erken uyarı sinyalleri gecikiyordu.",
-      en: "Evaluation and decision workflows relied on scattered records and manual tracking, delaying early-warning signals.",
+      tr: "Görüntülü görüşme bozulduğunda sorunun ağdan mı, sesten mi, görüntüden mi geldiği çoğu zaman tahminle söylenir.",
+      en: "When a video call degrades, whether the cause is network, audio or video is usually a guess.",
     },
     solution: {
-      tr: "Kayıt, analiz ve uyarı akışlarını bir masaüstü uygulamada birleştirerek karar vericilere tutarlı bir görünürlük sağladım.",
-      en: "I unified recording, analysis, and alerting in a desktop application to give decision-makers consistent visibility.",
+      tr: "Her yönü alıcısında ölçen, ölçülemeyen değeri sıfır saymak yerine nedenini yazan bir izleme zinciri kurdum.",
+      en: "I built a monitoring chain that measures each direction at its receiver and, when a value cannot be measured, states why instead of reporting zero.",
     },
     features: {
       tr: [
-        "Yapılandırılmış değerlendirme kayıtları",
-        "Gösterge panelleri ve özet görünümler",
-        "Risk ve eşik odaklı uyarı sinyalleri",
-        "Raporlama ve dışa aktarım akışları",
+        "Gidiş-dönüş süresi, paket kaybı, jitter, veri hızı, kare hızı ve donma ölçümü",
+        "Kamera gerektirmeyen, sentetik kaynaklı test görüşmesi",
+        "Kurum, lokasyon ve terminal envanteri",
+        "Altı rol, kurumlar arası yalıtım ve değiştirilemez denetim kaydı",
+        "İnternet olmadan kapalı ağda çalışma",
       ],
       en: [
-        "Structured evaluation records",
-        "Indicator dashboards and summary views",
-        "Threshold-oriented risk alerts",
-        "Reporting and export flows",
+        "Round-trip time, packet loss, jitter, bitrate, frame rate and freeze measurement",
+        "Test calls from a synthetic source, no camera required",
+        "Inventory of institutions, locations and terminals",
+        "Six roles, tenant isolation and an immutable audit log",
+        "Runs on a closed network without internet access",
       ],
     },
     architecture: {
       tr: [
-        "Masaüstü istemci (.NET / WinForms)",
-        "İlişkisel veri modeli (SQL Server)",
-        "Katmanlı iş kuralları ve doğrulama",
-        "Raporlama servisleri",
+        "Sunucu: Java, Spring Boot, Spring Modulith ve Spring Security",
+        "Veri: PostgreSQL, günlük bölümlenmiş telemetri tablosu, Flyway",
+        "Bağlantı kurulumu WebSocket, canlı akış SSE üzerinden",
+        "Arayüz: React, TypeScript, TanStack Query ve ECharts",
+        "Test: JUnit, ArchUnit, Vitest ve Playwright",
       ],
       en: [
-        "Desktop client (.NET / WinForms)",
-        "Relational data model (SQL Server)",
-        "Layered business rules and validation",
-        "Reporting services",
+        "Server: Java, Spring Boot, Spring Modulith and Spring Security",
+        "Data: PostgreSQL with a daily-partitioned telemetry table, Flyway",
+        "Signalling over WebSocket, live updates over SSE",
+        "UI: React, TypeScript, TanStack Query and ECharts",
+        "Tests: JUnit, ArchUnit, Vitest and Playwright",
       ],
     },
     decisions: {
       tr: [
-        "Masaüstü tercih edildi: çevrimdışı kullanım ve kurumsal masaüstü ortamına uyum için.",
-        "Uyarı mantığı iş kuralları katmanında tutuldu; arayüz yalnızca sinyalleri sunar.",
-        "Hassas kurumsal ayrıntılar ürün anlatımından bilinçli olarak çıkarıldı.",
+        "Ses ve görüntü iki uç arasında şifreli gider, sunucudan geçmez ve kaydedilmez.",
+        "Eskiyen veri güncelmiş gibi gösterilmez. Bu kural veritabanı kısıtıyla da korunur.",
+        "IP adresi ve bağlantı ayrıntıları telemetriye yazılmaz.",
       ],
       en: [
-        "Desktop was chosen for offline use and fit with institutional workstation environments.",
-        "Alert logic lives in the business layer; the UI only presents signals.",
-        "Sensitive institutional details were intentionally omitted from the public case study.",
+        "Audio and video travel encrypted between the endpoints. They never pass through the server and are never recorded.",
+        "Stale data is never shown as current, and a database constraint backs that rule.",
+        "IP addresses and connection details are kept out of telemetry.",
       ],
     },
     limitations: {
       tr: [
-        "Çok kullanıcılı eşzamanlı düzenleme sınırlıdır.",
-        "Gelişmiş self-service raporlama sonraki aşamada planlanabilir.",
+        "Geliştirme sürümüdür, hiçbir kurumun resmî yazılımı değildir.",
+        "Şimdiye kadar tek bilgisayarda, Chrome ve sentetik kaynakla denendi.",
       ],
       en: [
-        "Concurrent multi-user editing is limited.",
-        "Advanced self-service reporting can be planned as a later stage.",
+        "This is a development version and not the official software of any institution.",
+        "So far it has been tested on one computer, with Chrome and a synthetic source.",
       ],
     },
     future: {
+      tr: ["Sağlık puanı, arıza tanısı ve alarm", "Kontrollü ağ bozma deneyleri"],
+      en: ["Health score, fault diagnosis and alerts", "Controlled network degradation experiments"],
+    },
+  },
+  {
+    slug: "mihenk-vms",
+    title: { tr: "Mihenk VMS", en: "Mihenk VMS" },
+    shortDescription: {
+      tr: "IP kameraları tarayıcı katmanı olmadan, GPU ile çözerek gösteren Windows video yönetim istemcisi.",
+      en: "A Windows video management client that shows IP cameras with GPU decoding and no browser layer.",
+    },
+    description: {
+      tr: "Mihenk VMS, IP kameraların RTSP yayınlarını doğrudan masaüstünde gösterir. İnternet bağlantısı gerektirmez ve kamera bazında sağlık ölçümü yapar.",
+      en: "Mihenk VMS displays RTSP streams from IP cameras directly on the desktop. It needs no internet connection and measures health per camera.",
+    },
+    githubRepo: "atillamrcmk/Mihenk_VMS",
+    featured: true,
+    featuredOrder: 2,
+    independent: true,
+    categories: { tr: ["Masaüstü", "Video"], en: ["Desktop", "Video"] },
+    technologies: ["C#", ".NET 10", "WPF", "LibVLC", "RTSP"],
+    image: "/projects/mihenk-canli.webp",
+    imageCaption: {
+      tr: "16 kameralı canlı izleme. Bütün yayınlar sentetiktir.",
+      en: "Live view with 16 cameras. All streams are synthetic.",
+    },
+    gallery: [
+      {
+        src: "/projects/mihenk-saglik.webp",
+        caption: { tr: "Kamera bazında sistem sağlığı", en: "System health per camera" },
+      },
+    ],
+    highlights: [
+      {
+        value: { tr: "16 kamera", en: "16 cameras" },
+        label: { tr: "1080p yayında sıfır kayıp kare, %10,9 işlemci", en: "at 1080p with zero dropped frames and 10.9% CPU" },
+      },
+      {
+        value: { tr: "2,4 sn", en: "2.4 s" },
+        label: { tr: "yayın döndükten sonra görüntünün ortalama gelme süresi", en: "average time for the picture to return after a stream recovers" },
+      },
+    ],
+    problem: {
+      tr: "Çok kameralı izlemede görüntünün gerçekten canlı mı, yoksa donmuş mu olduğu ekrandan anlaşılmayabilir.",
+      en: "On a multi-camera wall it can be hard to tell whether a picture is live or frozen.",
+    },
+    solution: {
+      tr: "\"Canlı\" etiketini yalnızca ekrana gerçekten kare çizildiğinde gösteren ve kopmayı gerçek nedeniyle bildiren bir istemci yazdım.",
+      en: "I wrote a client that shows \"Live\" only when a frame has really been drawn, and reports disconnects with their actual cause.",
+    },
+    features: {
       tr: [
-        "Rol bazlı erişim iyileştirmeleri",
-        "Daha zengin görselleştirme katmanı",
-        "Opsiyonel web panosu entegrasyonu",
+        "H.264 ve H.265 yayınlar, D3D11 donanım çözme",
+        "Sürükle-bırak video duvarı ve adlandırılmış düzenler",
+        "Görüntü alanına göre ana ve alt akış seçimi",
+        "Artan beklemeyle otomatik yeniden bağlanma",
+        "İşlemci, GPU, bellek ve kamera bazında ölçümler",
       ],
       en: [
-        "Role-based access improvements",
-        "Richer visualization layer",
-        "Optional web dashboard integration",
+        "H.264 and H.265 streams with D3D11 hardware decoding",
+        "Drag-and-drop video wall with named layouts",
+        "Main or sub stream chosen by tile size",
+        "Automatic reconnect with increasing back-off",
+        "CPU, GPU, memory and per-camera metrics",
+      ],
+    },
+    architecture: {
+      tr: [
+        "Domain, Application, Infrastructure ve Desktop katmanları",
+        "Video motoru soyut bir arayüzün arkasında (LibVLC)",
+        "Katman kurallarını denetleyen mimari testler",
+      ],
+      en: [
+        "Domain, Application, Infrastructure and Desktop layers",
+        "Video engine behind an abstraction (LibVLC)",
+        "Architecture tests that enforce layer rules",
+      ],
+    },
+    decisions: {
+      tr: [
+        "Yanlış parolada yeniden deneme durur, böylece kamera hesabı kilitlenmez.",
+        "Kamera parolaları Windows DPAPI ile şifreli saklanır.",
+        "Uygulama ağ taraması yapmaz, izin listesi dışındaki adreslere bağlanmaz.",
+      ],
+      en: [
+        "Retries stop on a wrong password so the camera account is not locked out.",
+        "Camera passwords are stored encrypted with Windows DPAPI.",
+        "The app never scans the network and refuses addresses outside its allow list.",
+      ],
+    },
+    limitations: {
+      tr: [
+        "Doğrulanmış sınır 16 kameradır. Üstünde işlemci kullanımı orantısız artıyor.",
+        "Merkezi sunucu, kullanıcı hesapları ve kayıt henüz yok.",
+      ],
+      en: [
+        "The verified limit is 16 cameras. Above that, CPU use rises disproportionately.",
+        "There is no central server, user accounts or recording yet.",
       ],
     },
   },
   {
     slug: "erken-uyari",
-    title: {
-      tr: "Kamera Tabanlı Erken Uyarı Sistemi",
-      en: "Camera-Based Early Warning System",
-    },
+    title: { tr: "Kavga Analizi", en: "Fight Analysis" },
     shortDescription: {
-      tr: "Poz tahmini ve takip sinyallerini risk motoruyla birleştiren bilgisayarlı görü odaklı erken uyarı prototipi.",
-      en: "A computer-vision early-warning prototype that combines pose estimation and tracking signals with a risk engine.",
+      tr: "Uzun kamera kayıtlarını tarayıp olası kavga anlarını bulan ve kararı kullanıcıya bırakan uygulama.",
+      en: "An application that scans long camera recordings, finds possible fights and leaves the decision to the user.",
     },
     description: {
-      tr: "Bağımsız bir mühendislik çalışması. Kamera akışından poz ve hareket sinyallerini çıkarır, kural tabanlı risk skorlaması üretir ve operatör için erken uyarı sunar.",
-      en: "Independent engineering work that extracts pose and motion signals from camera streams, produces rule-based risk scores, and surfaces early warnings for operators.",
+      tr: "Kayıtlı güvenlik kamerası videolarını yerel bilgisayarda tarar, şüpheli her an için kısa klip çıkarır ve kullanıcının kararına sunar. Kimlik veya yüz hakkında sonuç üretmez.",
+      en: "It scans recorded security footage on the local machine, extracts a short clip for every suspicious moment and presents it for review. It draws no conclusions about identity or faces.",
     },
+    githubRepo: "atillamrcmk/FIGHT-DETECTION_MONiTORiNG",
     featured: true,
-    featuredOrder: 2,
+    featuredOrder: 3,
     independent: true,
-    categories: ["Computer Vision", "YOLO Pose", "Tracking", "Risk Engine"],
-    technologies: ["Python", "OpenCV", "YOLO", "Pose Estimation"],
-    image: "/analiz.png",
-    gallery: ["/analiz.png"],
+    categories: { tr: ["Bilgisayarlı görü", "Araştırma"], en: ["Computer vision", "Research"] },
+    technologies: ["Python", "PyTorch", "SlowFast", "YOLO Pose", "React"],
+    image: "/projects/kavga-inceleme.webp",
+    imageCaption: {
+      tr: "Klip inceleme ekranı. Film: The Champion (1915), kamu malı.",
+      en: "Clip review screen. Film: The Champion (1915), public domain.",
+    },
+    gallery: [
+      {
+        src: "/projects/kavga-tarama.webp",
+        caption: { tr: "Canlı ilerleyen tarama ve şüphe grafiği", en: "Scan in progress with the live suspicion graph" },
+      },
+    ],
+    highlights: [
+      {
+        value: { tr: "4 / 4", en: "4 / 4" },
+        label: { tr: "küçük testte bulunan kavga, saatte 19,6 yanlış alarmla", en: "fights found in a small test, at 19.6 false alarms per hour" },
+      },
+      {
+        value: { tr: "8,1 kat", en: "8.1×" },
+        label: { tr: "gerçek zamandan hızlı tarama (RTX 3060 Laptop)", en: "real-time scanning speed (RTX 3060 Laptop)" },
+      },
+    ],
     problem: {
-      tr: "Manuel gözlemle riskli durumları erken yakalamak zorlaşıyor; tepki süresi uzuyor.",
-      en: "Manual observation makes early detection of risky situations difficult and slows response time.",
+      tr: "Saatlerce süren kayıtta bir olayı elle aramak yavaştır ve gözden kaçırmaya açıktır.",
+      en: "Searching hours of footage by hand is slow and easy to get wrong.",
     },
     solution: {
-      tr: "Poz tahmini + takip + kural tabanlı risk motorunu birleştirerek operatöre zamanında sinyal üreten bir prototip geliştirdim.",
-      en: "I built a prototype that combines pose estimation, tracking, and a rule-based risk engine to signal operators in time.",
+      tr: "Videoyu iki saniyelik parçalara bölüp skorlayan ve yalnızca şüpheli anları klip olarak öne çıkaran bir akış kurdum.",
+      en: "I built a pipeline that scores the video in two-second segments and surfaces only the suspicious moments as clips.",
     },
     features: {
       tr: [
-        "Poz tahmini tabanlı hareket analizi",
-        "Nesne / kişi takip katmanı",
-        "Kural tabanlı risk skorlama",
-        "Operatör için uyarı çıktısı",
+        "Dengeli ve hassas tarama seçenekleri",
+        "Durdurulup kaldığı yerden süren analiz",
+        "Klip bazında \"var\", \"yok\" veya \"emin değilim\" kararı",
+        "YOLO Pose ile canlı kamera izleme için ayrı uygulama",
       ],
       en: [
-        "Pose-estimation-based motion analysis",
-        "Object / person tracking layer",
-        "Rule-based risk scoring",
-        "Operator-facing alert output",
+        "Balanced and sensitive scan modes",
+        "Analysis that can be paused and resumed",
+        "Yes, no or unsure decision for each clip",
+        "Separate app for live camera monitoring with YOLO Pose",
       ],
     },
     architecture: {
       tr: [
-        "Video giriş katmanı",
-        "YOLO Pose çıkarım hattı",
-        "Takip ve durum makinesi",
-        "Risk motoru ve uyarı kanalı",
+        "En hareketli bölgenin seçimi",
+        "SlowFast R50 ile benzerlik skoru",
+        "Zamana yayılmış ortalama ve eşikle olay sınırları",
+        "Python analiz, React ve TypeScript inceleme ekranı",
       ],
       en: [
-        "Video ingestion layer",
-        "YOLO Pose inference pipeline",
-        "Tracking and state machine",
-        "Risk engine and alert channel",
+        "Selection of the region with the most motion",
+        "Similarity score from SlowFast R50",
+        "Event boundaries from a smoothed score and threshold",
+        "Python analysis with a React and TypeScript review screen",
       ],
     },
     decisions: {
       tr: [
-        "Gerçek eşikler ve sahaya özel prosedürler portföyde paylaşılmıyor.",
-        "Prototip, doğruluk ile gecikme arasında denge kuracak şekilde kurgulandı.",
-        "Risk motoru yapılandırılabilir kurallarla tutuldu; model ile politika ayrıldı.",
+        "Son karar her zaman kullanıcınındır. Sistem yalnızca öneri üretir.",
+        "Video bilgisayardan dışarı gönderilmez.",
+        "Model geliştirme verisinde seçildi ve test sonucuna bakılarak değiştirilmedi.",
       ],
       en: [
-        "Real thresholds and site-specific procedures are not disclosed in the portfolio.",
-        "The prototype balances accuracy against latency.",
-        "The risk engine stays configurable so model inference and policy remain separate.",
+        "The final decision always belongs to the user. The system only makes suggestions.",
+        "Video never leaves the computer.",
+        "The model was chosen on development data and was not changed after seeing the test result.",
       ],
     },
     limitations: {
       tr: [
-        "Aydınlatma ve kamera açısı performansı etkiler.",
-        "Üretim ortamı için kalibrasyon ve doğrulama gerekir.",
+        "Araştırma aşamasındadır, saha kullanımına hazır değildir.",
+        "Testte yalnızca dört canlandırma kavga vardı. Bu sayı genel başarı oranı vermez.",
+        "Gece, kızılötesi ve yoğun kalabalık görüntülerinde ölçüm yapılmadı.",
       ],
       en: [
-        "Lighting and camera angle affect performance.",
-        "Production use requires calibration and validation.",
+        "This is research and is not ready for field use.",
+        "The test held only four staged fights, which is too few for a general success rate.",
+        "Night, infrared and dense-crowd footage has not been measured.",
       ],
     },
     future: {
+      tr: ["SlowFast ve VideoMAE V2'yi birleştirerek yanlış alarmı azaltmak"],
+      en: ["Reduce false alarms by combining SlowFast and VideoMAE V2"],
+    },
+  },
+  {
+    slug: "kkds",
+    title: { tr: "Kurul Karar Destek Sistemi", en: "Board Decision Support System" },
+    shortDescription: {
+      tr: "Değerlendirme kayıtlarını, risk göstergelerini ve kurul onayını tek masaüstü uygulamasında toplar.",
+      en: "Brings evaluation records, risk indicators and board approval into one desktop application.",
+    },
+    description: {
+      tr: "Farklı türdeki kayıtları ilişkilendirip karar vericiye nedenleriyle birlikte özetleyen bağımsız bir masaüstü çalışması. Karar üretmez, değerlendirmeyi destekler.",
+      en: "An independent desktop project that links different kinds of records and summarises them for decision-makers together with the reasons. It supports the evaluation and does not make the decision.",
+    },
+    githubRepo: "atillamrcmk/prison-decision-support-desktop",
+    featured: true,
+    featuredOrder: 4,
+    independent: true,
+    categories: { tr: ["Masaüstü", "Karar destek"], en: ["Desktop", "Decision support"] },
+    technologies: ["C#", ".NET 8", "WPF", "MVVM", "QuestPDF"],
+    image: "/projects/kkds-panel.webp",
+    imageCaption: { tr: "Gösterge paneli. Veriler kurgusaldır.", en: "Dashboard. All data is fictional." },
+    gallery: [
+      {
+        src: "/projects/kkds-kurul.webp",
+        caption: { tr: "Öncelik nedenleriyle kurul değerlendirme", en: "Board evaluation with the reasons for each priority" },
+      },
+      {
+        src: "/projects/kkds-onay.webp",
+        caption: { tr: "Karar onay takibi, kurgusal kayıtlar", en: "Approval tracking with fictional records" },
+      },
+    ],
+    problem: {
+      tr: "Kayıtlar dağınık kaldığında ilişkili bilgiler birlikte görülemez ve dikkat çeken durumlar geç fark edilir.",
+      en: "When records are scattered, related information is not seen together and warning signs are noticed late.",
+    },
+    solution: {
+      tr: "Kaydı, analizi ve onayı tek akışta topladım. Her öncelik etiketinin nedenleri madde madde gösteriliyor.",
+      en: "I brought recording, analysis and approval into one flow, with the reasons behind each priority label listed item by item.",
+    },
+    features: {
       tr: [
-        "Daha dayanıklı takip algoritmaları",
-        "Operatör panosu iyileştirmeleri",
-        "Olay arşivleme ve inceleme akışları",
+        "Gösterge paneli ve birim bazında analiz",
+        "Kural tabanlı erken uyarı",
+        "Üç rolün onayıyla kesinleşen kurul kararı",
+        "Rol bazlı ekranlar ve denetim günlüğü",
+        "PDF olarak dışa aktarma",
       ],
       en: [
-        "More robust tracking algorithms",
-        "Operator dashboard improvements",
-        "Incident archive and review flows",
+        "Dashboard and analysis by unit",
+        "Rule-based early warning",
+        "Board decisions finalised by approval from three roles",
+        "Role-based screens and an audit log",
+        "PDF export",
       ],
+    },
+    architecture: {
+      tr: ["WPF arayüz, MVVM düzeni", "Yerel JSON dosyalarında veri", "QuestPDF ile rapor üretimi"],
+      en: ["WPF interface with MVVM", "Data in local JSON files", "Reports generated with QuestPDF"],
+    },
+    decisions: {
+      tr: [
+        "Çevrimdışı kullanım için masaüstü seçildi.",
+        "Sistem karar vermez, nihai değerlendirme yetkili kullanıcıya aittir.",
+      ],
+      en: [
+        "Desktop was chosen for offline use.",
+        "The system does not decide. The final evaluation belongs to the authorised user.",
+      ],
+    },
+    limitations: {
+      tr: ["Ağırlık ve eşikler örnek varsayımlardır, uzman doğrulamasından geçmedi."],
+      en: ["Weights and thresholds are sample assumptions and have not been validated by experts."],
     },
   },
   {
     slug: "personel-planlama",
-    title: {
-      tr: "Personel Planlama ve Görev Yönetimi",
-      en: "Staff Planning & Task Management",
-    },
+    title: { tr: "Personel Planla", en: "Staff Planner" },
     shortDescription: {
-      tr: "Vardiya, görev atama ve takip ihtiyaçlarını sadeleştiren planlama odaklı yazılım çalışması.",
-      en: "A planning-focused software project that simplifies shift assignment, task allocation, and follow-up.",
+      tr: "Vardiya, birim ve personel durumunu telefondan yönetmek için geliştirilen mobil uygulama.",
+      en: "A mobile app for managing shifts, units and staff status from a phone.",
     },
     description: {
-      tr: "Bağımsız çalışma. Personel planlama, görev dağılımı ve durum takibini daha okunabilir bir iş akışına indirger.",
-      en: "Independent work that reduces staff planning, task allocation, and status tracking to a clearer operational workflow.",
+      tr: "Yöneticinin kimin nerede ve hangi vardiyada olduğunu telefondan görebildiği mobil uygulama prototipi. Çevrimdışı çalışır. Sunucu tarafında her kurumun verisi ayrı veritabanında tutulur.",
+      en: "A mobile prototype that lets a manager see who is where and on which shift. It works offline, and on the server each institution's data lives in its own database.",
     },
+    githubRepo: "atillamrcmk/institutional_management",
     featured: true,
-    featuredOrder: 3,
+    featuredOrder: 5,
     independent: true,
-    categories: ["Operations", "Planning", "Desktop"],
-    technologies: ["C#", ".NET", "SQL"],
-    image: "/personel_planla.png",
-    gallery: ["/personel_planla.png"],
+    categories: { tr: ["Mobil", "Planlama"], en: ["Mobile", "Planning"] },
+    technologies: ["React Native", "Expo", "TypeScript", "SQLite", "Node.js", "PostgreSQL"],
+    image: "/projects/personel-planla.webp",
+    imageCaption: { tr: "Tanıtım görseli. Kişiler ve veriler kurgusaldır.", en: "Promotional image. People and data are fictional." },
     problem: {
-      tr: "Planlama ve görev takibi dağınık tablolar üzerinden yürüyünce koordinasyon maliyeti artıyordu.",
-      en: "Planning and task tracking across scattered sheets increased coordination cost.",
+      tr: "Planlama ve görev takibi dağınık tablolarla yürüyünce o an kimin görevde olduğunu görmek zorlaşır.",
+      en: "When planning runs on scattered spreadsheets, it is hard to see who is on duty right now.",
     },
     solution: {
-      tr: "Atama, durum ve özet görünümleri tek bir uygulamada toplayarak operasyonel görünürlüğü artırdım.",
-      en: "I consolidated assignment, status, and summary views into one application to improve operational visibility.",
+      tr: "Vardiya hesabını, personel listesini ve birim durumunu tek mobil uygulamada topladım.",
+      en: "I brought shift calculation, the staff list and unit status into one mobile app.",
     },
     features: {
-      tr: [
-        "Görev atama ve durum güncelleme",
-        "Planlama özetleri",
-        "Filtrelenebilir listeler",
-        "Basit rapor çıktıları",
-      ],
-      en: [
-        "Task assignment and status updates",
-        "Planning summaries",
-        "Filterable lists",
-        "Simple report outputs",
-      ],
+      tr: ["\"Şu an kurumda\" görünümü", "Birim, vardiya ve personel ayrıntıları", "Yönetici ve personel için ayrı ekranlar", "Çevrimdışı kullanım"],
+      en: ["\"Currently on site\" view", "Unit, shift and staff details", "Separate screens for managers and staff", "Offline use"],
     },
     architecture: {
       tr: [
-        "Masaüstü istemci",
-        "İlişkisel veri saklama",
-        "İş kuralları ile atama doğrulama",
+        "React Native ve Expo Router",
+        "TanStack Query ve Zustand ile durum yönetimi",
+        "Repository katmanının arkasında SQLite",
+        "Express API, kurum başına ayrı PostgreSQL veritabanı, JWT",
       ],
       en: [
-        "Desktop client",
-        "Relational persistence",
-        "Business-rule validation for assignments",
+        "React Native and Expo Router",
+        "State management with TanStack Query and Zustand",
+        "SQLite behind a repository layer",
+        "Express API, one PostgreSQL database per institution, JWT",
       ],
     },
     decisions: {
       tr: [
-        "Gerçek personel listeleri ve kurum içi süreçler paylaşılmıyor.",
-        "Arayüz sade tutuldu; operasyonel hız önceliklendirildi.",
+        "Arayüz doğrudan SQL çalıştırmaz, böylece veri kaynağı sonradan API'ye taşınabilir.",
+        "Vardiya hesabı arayüzden ayrı tutuldu ve birim testleri var.",
       ],
       en: [
-        "Real staff lists and internal procedures are not shared.",
-        "The UI stayed deliberately simple to prioritize operational speed.",
+        "The UI never runs SQL directly, so the data source can later move to the API.",
+        "Shift calculation is kept apart from the UI and has unit tests.",
       ],
     },
     limitations: {
-      tr: ["Mobil istemci yok", "Gelişmiş kapasite planlama sonraki adım"],
-      en: ["No mobile client yet", "Advanced capacity planning is a later step"],
+      tr: ["Prototiptir. Görevlendirme oluşturma ve bildirimler henüz tamamlanmadı."],
+      en: ["This is a prototype. Creating assignments and notifications are not finished yet."],
     },
-    future: {
-      tr: ["Bildirim katmanı", "Takvim görünümü", "Rol bazlı panolar"],
-      en: ["Notification layer", "Calendar view", "Role-based dashboards"],
+  },
+  {
+    slug: "rapor-defteri",
+    title: { tr: "Rapor Defteri", en: "Shift Logbook" },
+    shortDescription: {
+      tr: "Elle tutulan günlük rapor defterini kapalı ağda çalışan bir web uygulamasına taşır.",
+      en: "Moves a handwritten daily logbook into a web application that runs on a closed network.",
+    },
+    description: {
+      tr: "Kayıt, arama, hareket takibi ve vardiya raporlaması yapan kurum içi web uygulaması. Resmî defterin yerine geçmez.",
+      en: "An internal web application for records, search, movement tracking and shift reports. It does not replace the official logbook.",
+    },
+    githubRepo: "atillamrcmk/Rapor_Defteri",
+    featured: false,
+    independent: true,
+    categories: { tr: ["Web"], en: ["Web"] },
+    technologies: ["C#", "ASP.NET Core MVC", "EF Core", "PostgreSQL"],
+    image: "/projects/rapor-ana.webp",
+    imageCaption: { tr: "Ana sayfa. Veriler kurmacadır.", en: "Home page. All data is fictional." },
+    gallery: [
+      {
+        src: "/projects/rapor-vardiya.webp",
+        caption: { tr: "Yazdırılabilir vardiya raporu, kurmaca veri", en: "Printable shift report with fictional data" },
+      },
+    ],
+    features: {
+      tr: [
+        "Olay saati ile sisteme yazılma saatini ayrı tutan kayıtlar",
+        "Gece yarısını aşan vardiya desteği",
+        "Şablonla üretilen kayıt metni",
+        "Yazdırılabilir vardiya raporu",
+      ],
+      en: [
+        "Records that keep event time and entry time separate",
+        "Shifts that run past midnight",
+        "Record text generated from templates",
+        "Printable shift report",
+      ],
+    },
+    decisions: {
+      tr: ["Veritabanına ulaşılamazsa kayıt başarılı gösterilmez.", "Domain katmanı EF Core'a bağlı değildir."],
+      en: [
+        "If the database cannot be reached, a record is never shown as saved.",
+        "The domain layer does not depend on EF Core.",
+      ],
     },
   },
   {
@@ -318,12 +562,10 @@ export const projects: Project[] = [
       tr: "Flutter tabanlı öğretmen ve veli uygulamaları, FCM push bildirimleri, duyuru ve mesajlaşma akışları.",
       en: "Flutter-based teacher and parent apps with FCM push notifications, announcements, and messaging flows.",
     },
-    featured: true,
-    featuredOrder: 4,
-    categories: ["Mobile", "Communication"],
+    featured: false,
+    categories: { tr: ["Mobil", "İletişim"], en: ["Mobile", "Communication"] },
     technologies: ["Flutter", "Dart", "FCM", "Express", "Node.js"],
-    image: "/kangaroom.png",
-    gallery: ["/kangaroom.png"],
+    image: "/projects/kangaroom.webp",
     problem: {
       tr: "Öğretmen ve veliler arasında parçalı iletişim kanalları takip edilebilirliği düşürüyordu.",
       en: "Fragmented channels between teachers and parents reduced follow-through.",
@@ -363,7 +605,7 @@ export const projects: Project[] = [
     slug: "cv-jobs",
     title: { tr: "CV Jobs", en: "CV Jobs" },
     shortDescription: {
-      tr: "CV’deki meslek ve becerilere göre iş ilanı öneren Flutter uygulaması.",
+      tr: "CV'deki meslek ve becerilere göre iş ilanı öneren Flutter uygulaması.",
       en: "Flutter app that recommends job listings based on profession and skills from a CV.",
     },
     description: {
@@ -373,11 +615,11 @@ export const projects: Project[] = [
     githubRepo: "atillamrcmk/cv_jobs",
     githubUrl: "https://github.com/atillamrcmk/cv_jobs",
     featured: false,
-    categories: ["Mobile"],
+    categories: { tr: ["Mobil"], en: ["Mobile"] },
     technologies: ["Flutter", "Dart", "REST APIs"],
     image: "/projects/cv-jobs.svg",
     problem: {
-      tr: "İş arayanların CV’lerine uygun ilanları hızlı filtrelemesi zordu.",
+      tr: "İş arayanların CV'lerine uygun ilanları hızlı filtrelemesi zordu.",
       en: "Job seekers struggled to quickly filter listings that matched their CV.",
     },
     solution: {
@@ -403,7 +645,7 @@ export const projects: Project[] = [
     githubRepo: "atillamrcmk/kriz_asistani",
     githubUrl: "https://github.com/atillamrcmk/kriz_asistani",
     featured: false,
-    categories: ["Mobile"],
+    categories: { tr: ["Mobil"], en: ["Mobile"] },
     technologies: ["Flutter", "Dart"],
     image: "/projects/kriz-asistani.svg",
   },
@@ -421,7 +663,7 @@ export const projects: Project[] = [
     githubRepo: "atillamrcmk/meeting-app",
     githubUrl: "https://github.com/atillamrcmk/meeting-app",
     featured: false,
-    categories: ["Web", "Realtime"],
+    categories: { tr: ["Web", "Gerçek zamanlı"], en: ["Web", "Realtime"] },
     technologies: ["JavaScript", "WebRTC", "Node.js"],
     image: "/projects/meeting-app.svg",
   },
@@ -439,7 +681,7 @@ export const projects: Project[] = [
     githubRepo: "atillamrcmk/HizliMarket",
     githubUrl: "https://github.com/atillamrcmk/HizliMarket",
     featured: false,
-    categories: ["Desktop"],
+    categories: { tr: ["Masaüstü"], en: ["Desktop"] },
     technologies: ["C#", ".NET", "WinForms"],
     image: "/projects/hizli-market.svg",
   },

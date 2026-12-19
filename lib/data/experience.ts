@@ -30,14 +30,12 @@ export const experiences: ExperienceItem[] = [
     endDate: null,
     description: {
       tr: [
-        "Operasyonel süreçlerde otomasyon fırsatlarını tespit etme ve değerlendirme",
-        "Teknik birimlere geçiş için kanıtlanabilir (PoC) çözümler geliştirme",
-        "Yazılım odaklı görevlerde süreç iyileştirme çalışmaları",
+        "Güvenliğin kritik olduğu operasyonel süreçlerde görev alıyorum.",
+        "Sahada gördüğüm ihtiyaçlardan yola çıkarak bağımsız yazılım projeleri geliştiriyorum.",
       ],
       en: [
-        "Identifying and evaluating automation opportunities in operational processes",
-        "Developing proof-of-concept solutions for technical transition",
-        "Contributing to process improvements in software-focused tasks",
+        "I work in security-critical operational processes.",
+        "I build independent software projects based on needs I see in the field.",
       ],
     },
     technologies: [],
@@ -49,8 +47,8 @@ export const experiences: ExperienceItem[] = [
       en: "MISSoft Digital Transformation",
     },
     position: {
-      tr: "Yazılım Mühendisliği Stajyeri",
-      en: "Software Engineering Intern",
+      tr: "Yazılım Geliştirme Stajyeri",
+      en: "Software Development Intern",
     },
     location: { tr: "Erzurum, Türkiye", en: "Erzurum, Türkiye" },
     employmentType: { tr: "Tam zamanlı", en: "Full-time" },
@@ -58,17 +56,19 @@ export const experiences: ExperienceItem[] = [
     endDate: "2025-10",
     description: {
       tr: [
-        "Ekip ortamında yazılım geliştirme projelerine aktif katılım",
-        "Kod incelemesi ve Agile pratiklerle çalışma",
-        "Zamanında teslim edilen bireysel görev sorumluluğu",
+        "Flutter, FastAPI ve MSSQL tabanlı kurumsal mobil uygulamanın geliştirme ve entegrasyonunda görev aldım.",
+        "Büyük veri setleri için sayfalama, lazy loading ve SQL sorgu iyileştirmeleri üzerinde çalıştım.",
+        "API tarafında JWT ile kimlik doğrulama ve oturum yönetimi üzerinde çalıştım.",
+        "Gerçek zamanlı veri akışında artımlı veri çekme, yeniden deneme ve hata yönetimine katkı verdim.",
       ],
       en: [
-        "Active participation in software development projects in a team environment",
-        "Working with code reviews and Agile practices",
-        "Owning individual tasks with timely delivery",
+        "Worked on the development and integration of an enterprise mobile app built with Flutter, FastAPI and MSSQL.",
+        "Worked on pagination, lazy loading and SQL query improvements for large data sets.",
+        "Worked on JWT authentication and session management on the API side.",
+        "Contributed to incremental fetching, retries and error handling for real-time data.",
       ],
     },
-    technologies: ["Dart", "Flutter"],
+    technologies: ["Flutter", "Dart", "FastAPI", "MSSQL", "JWT"],
   },
   {
     id: "3",
@@ -83,19 +83,24 @@ export const experiences: ExperienceItem[] = [
     endDate: null,
     description: {
       tr: [
-        "Kangaroom: öğretmen-veli iletişim platformunda çift uygulama mimarisi ve FCM bildirimleri",
-        "Ölçeklenebilir mobil uygulamalar için mimari tasarım ve geliştirme",
-        "REST API entegrasyonları ve performans odaklı iyileştirmeler",
+        "Kangaroom öğretmen-veli iletişim platformu için iki ayrı Flutter uygulaması geliştirdim.",
+        "Duyuru, mesajlaşma ve FCM bildirim akışlarını kurdum.",
       ],
       en: [
-        "Kangaroom: dual-app architecture and FCM notifications for a teacher–parent platform",
-        "Architecture and development for scalable mobile applications",
-        "REST API integrations and performance-focused improvements",
+        "Built two separate Flutter apps for Kangaroom, a teacher and parent communication platform.",
+        "Set up the announcement, messaging and FCM notification flows.",
       ],
     },
     technologies: ["Flutter", "Dart", "Firebase", "FCM", "Node.js", "Express"],
   },
 ];
+
+export const education = {
+  school: { tr: "Atatürk Üniversitesi", en: "Atatürk University" },
+  degree: { tr: "Yazılım Mühendisliği, Lisans", en: "BSc, Software Engineering" },
+  startDate: "2021",
+  endDate: "2025",
+};
 
 export function localizeExperience(item: ExperienceItem, locale: Locale) {
   return {

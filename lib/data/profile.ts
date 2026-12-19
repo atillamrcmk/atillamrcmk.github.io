@@ -12,6 +12,6 @@ export const profile = {
   linkedin: SOCIAL.linkedin,
   languages: [
     { name: { tr: "Türkçe", en: "Turkish" }, level: { tr: "Ana dil", en: "Native" } },
-    { name: { tr: "İngilizce", en: "English" }, level: { tr: "İleri", en: "Advanced" } },
+    { name: { tr: "İngilizce", en: "English" }, level: { tr: "Orta", en: "Intermediate" } },
   ],
 } as const;

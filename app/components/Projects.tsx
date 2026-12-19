@@ -1,171 +1,85 @@
 import Link from "next/link";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { Locale } from "@/lib/i18n/config";
-import { getFeaturedProjects, t, type Project } from "@/lib/data/projects";
-import type { GitHubRepoMeta } from "@/lib/github/fetch-repos";
-import { safeHref } from "@/lib/utils/format";
-import ProjectMedia from "./ProjectMedia";
+import { getFeaturedProjects, projects, t, type Project } from "@/lib/data/projects";
+import { Highlights, ProjectCard, ProjectLinks, ProjectRow, projectHref, Shot } from "./ProjectCard";
 
 interface ProjectsProps {
   locale: Locale;
   dict: Dictionary;
-  githubMeta?: Record<string, GitHubRepoMeta>;
 }
 
-function ProjectBlock({
+/** İlk üç proje: görsel, çözüm ve ölçülmüş sonuçlar yan yana. */
+function ProjectFeature({
   project,
-  index,
+  flip,
   locale,
   dict,
-  githubMeta,
 }: {
   project: Project;
-  index: number;
+  flip: boolean;
   locale: Locale;
   dict: Dictionary;
-  githubMeta?: GitHubRepoMeta;
 }) {
   const title = t(project.title, locale);
-  const short = t(project.shortDescription, locale);
-  const problem = t(project.problem, locale);
-  const solution = t(project.solution, locale);
-  const detailHref = `/${locale}/projects/${project.slug}/`;
-  const github =
-    safeHref(githubMeta?.url) ||
-    safeHref(project.githubUrl) ||
-    (project.githubRepo ? `https://github.com/${project.githubRepo}` : undefined);
-
   return (
-    <article className="border-t border-[var(--border)] pt-10 md:pt-14 mb-12 md:mb-16 last:mb-0">
-      <div className="grid gap-8 lg:gap-12 lg:grid-cols-2 lg:items-start">
-        <div className="min-w-0 order-2 lg:order-1">
-          <p className="text-xs tracking-[0.14em] uppercase text-[var(--muted)] mb-3">
-            {String(index + 1).padStart(2, "0")}
-            {project.independent ? (
-              <span className="normal-case tracking-normal text-[var(--muted)]">
-                {" "}
-                · {dict.projects.independentNote}
-              </span>
-            ) : null}
-          </p>
-          <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight mb-3">
-            <Link href={detailHref} className="hover:text-[var(--accent)] transition-colors">
-              {title}
-            </Link>
-          </h3>
-          <p className="text-[var(--muted)] max-w-xl mb-4 leading-relaxed">{short}</p>
-
-          <div className="flex flex-wrap gap-2 mb-5">
-            {project.categories.map((cat) => (
-              <span
-                key={cat}
-                className="text-xs px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--muted)]"
-              >
-                {cat}
-              </span>
-            ))}
-          </div>
-
-          {(problem || solution) && (
-            <div className="space-y-4 mb-5 max-w-xl">
-              {problem && (
-                <div>
-                  <p className="text-xs uppercase tracking-[0.1em] text-[var(--accent)] mb-1.5">
-                    {dict.projects.problem}
-                  </p>
-                  <p className="text-sm text-[var(--muted)] leading-relaxed">{problem}</p>
-                </div>
-              )}
-              {solution && (
-                <div>
-                  <p className="text-xs uppercase tracking-[0.1em] text-[var(--accent)] mb-1.5">
-                    {dict.projects.solution}
-                  </p>
-                  <p className="text-sm text-[var(--muted)] leading-relaxed">{solution}</p>
-                </div>
-              )}
-            </div>
-          )}
-
-          <p className="text-sm text-[var(--muted)] mb-4">
-            <span className="text-[var(--text)]">{dict.projects.stack}:</span>{" "}
-            {project.technologies.join(" · ")}
-          </p>
-
-          <div className="flex flex-wrap gap-4 text-sm">
-            <Link
-              href={detailHref}
-              className="text-[var(--text)] hover:text-[var(--accent)] transition-colors"
-            >
-              {dict.projects.viewProject} →
-            </Link>
-            {github && (
-              <a
-                href={github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-              >
-                {dict.projects.github} →
-              </a>
-            )}
-          </div>
-        </div>
-
-        <Link
-          href={detailHref}
-          className="group block no-underline order-1 lg:order-2"
-          aria-label={title}
-        >
-          <ProjectMedia
-            src={project.image}
-            alt={title}
-            fallbackLabel={dict.projects.imageUnavailable}
-          />
-        </Link>
+    <article className="grid items-center gap-7 lg:grid-cols-12 lg:gap-12">
+      <Link
+        href={projectHref(project, locale)}
+        tabIndex={-1}
+        aria-hidden
+        className={`reveal block lg:col-span-7 ${flip ? "lg:order-2" : ""}`}
+      >
+        <Shot src={project.image ?? ""} alt="" />
+      </Link>
+      <div className="reveal lg:col-span-5">
+        <h3 className="mb-3 text-[clamp(1.6rem,2.6vw,2.1rem)] font-bold leading-tight tracking-tight">{title}</h3>
+        <p className="mb-3 text-lg">{t(project.shortDescription, locale)}</p>
+        <p className="mb-6 text-[var(--muted)]">{t(project.solution, locale)}</p>
+        <Highlights project={project} locale={locale} />
+        <p className="mb-5 mt-6 text-[0.95rem] text-[var(--muted)]">{project.technologies.join(", ")}</p>
+        <ProjectLinks project={project} locale={locale} dict={dict} />
       </div>
     </article>
   );
 }
 
-export default function Projects({ locale, dict, githubMeta = {} }: ProjectsProps) {
+export default function Projects({ locale, dict }: ProjectsProps) {
   const featured = getFeaturedProjects();
+  const others = projects.filter((p) => !p.featured).slice(0, 3);
 
   return (
-    <section id="projects" className="section scroll-mt-24" aria-labelledby="projects-heading">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8 md:mb-10">
-        <div>
-          <div className="section-index">
-            <span>{dict.sections.projects.index}</span>
-            <span>/ {dict.sections.projects.title}</span>
-          </div>
-          <h2
-            id="projects-heading"
-            className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2"
-          >
-            {dict.sections.projects.title}
-          </h2>
-          <p className="text-[var(--muted)]">{dict.sections.projects.subtitle}</p>
-        </div>
-        <Link
-          href={`/${locale}/projects/`}
-          className="text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors shrink-0"
-        >
-          {dict.projects.allTitle} →
-        </Link>
+    <section id="projects" className="section" aria-labelledby="projects-heading">
+      <div className="reveal mb-12 max-w-2xl md:mb-16">
+        <h2 id="projects-heading" className="section-title mb-3">
+          {dict.sections.projects.title}
+        </h2>
+        <p className="text-lg text-[var(--muted)]">{dict.sections.projects.subtitle}</p>
       </div>
 
-      <div>
-        {featured.map((project, index) => (
-          <ProjectBlock
-            key={project.slug}
-            project={project}
-            index={index}
-            locale={locale}
-            dict={dict}
-            githubMeta={project.githubRepo ? githubMeta[project.githubRepo] : undefined}
-          />
+      <div className="space-y-20 md:space-y-28">
+        {featured.slice(0, 3).map((project, i) => (
+          <ProjectFeature key={project.slug} project={project} flip={i % 2 === 1} locale={locale} dict={dict} />
         ))}
+        <div className="grid gap-x-12 gap-y-16 md:grid-cols-2">
+          {featured.slice(3).map((project) => (
+            <ProjectCard key={project.slug} project={project} locale={locale} dict={dict} />
+          ))}
+        </div>
+      </div>
+
+      <div className="reveal mt-20 md:mt-28">
+        <h3 className="mb-5 text-2xl font-bold tracking-tight">{dict.projects.other}</h3>
+        <ul className="list-none">
+          {others.map((project) => (
+            <ProjectRow key={project.slug} project={project} locale={locale} dict={dict} />
+          ))}
+        </ul>
+        <div className="border-t border-[var(--border)] pt-7">
+          <Link href={`/${locale}/projects/`} className="btn">
+            {dict.projects.allTitle}
+          </Link>
+        </div>
       </div>
     </section>
   );

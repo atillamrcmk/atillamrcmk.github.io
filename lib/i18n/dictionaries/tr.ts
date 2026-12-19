@@ -21,16 +21,17 @@ export type Dictionary = {
     body: string;
     ctaProjects: string;
     ctaCv: string;
-    currently: string;
-    currentlyItems: string[];
+    showcaseLabel: string;
+    pause: string;
+    play: string;
     photoAlt: string;
   };
   sections: {
-    projects: { index: string; title: string; subtitle: string };
-    about: { index: string; title: string; subtitle: string };
-    experience: { index: string; title: string; subtitle: string };
-    skills: { index: string; title: string; subtitle: string };
-    contact: { index: string; title: string; subtitle: string };
+    projects: { title: string; subtitle: string };
+    about: { title: string; subtitle: string };
+    experience: { title: string; subtitle: string };
+    skills: { title: string; subtitle: string };
+    contact: { title: string; subtitle: string };
   };
   projects: {
     problem: string;
@@ -54,6 +55,8 @@ export type Dictionary = {
     metaLanguage: string;
     independentNote: string;
     imageUnavailable: string;
+    results: string;
+    other: string;
   };
   about: {
     paragraphs: string[];
@@ -61,6 +64,7 @@ export type Dictionary = {
   experience: {
     present: string;
     current: string;
+    education: string;
   };
   skills: {
     groups: {
@@ -70,7 +74,6 @@ export type Dictionary = {
       desktop: string;
       computerVision: string;
       data: string;
-      infrastructure: string;
     };
   };
   contact: {
@@ -103,7 +106,7 @@ const tr: Dictionary = {
   meta: {
     title: "Atilla Mercimek — Yazılım Mühendisi",
     description:
-      "Web, mobil, masaüstü ve bilgisayarlı görü odaklı sistemler geliştiren yazılım mühendisi. Gerçek problemleri çalışan yazılımlara dönüştürüyorum.",
+      "Java, .NET, React ve Flutter ile kurumsal izleme, analiz ve planlama yazılımları geliştiren yazılım mühendisi.",
     ogLocale: "tr_TR",
   },
   skipToContent: "Ana içeriğe geç",
@@ -119,68 +122,67 @@ const tr: Dictionary = {
   },
   hero: {
     label: "Yazılım Mühendisi",
-    heading: "Gerçek problemleri\nçalışan yazılımlara dönüştürüyorum.",
-    body:
-      "Web, mobil, masaüstü ve bilgisayarlı görü odaklı sistemler geliştiriyorum. Ürün tasarımından backend mimarisine kadar uçtan uca geliştirme süreçleriyle ilgileniyorum.",
-    ctaProjects: "Projeleri İncele",
-    ctaCv: "CV'yi Görüntüle",
-    currently: "Şu an",
-    currentlyItems: [
-      "Ürün odaklı yazılımlar geliştiriyorum",
-      "Bilgisayarlı görü sistemlerini inceliyorum",
-    ],
-    photoAlt: "Atilla Mercimek profil fotoğrafı",
+    heading: "Kurumsal izleme, analiz ve planlama yazılımları geliştiriyorum.",
+    body: "Atatürk Üniversitesi Yazılım Mühendisliği mezunuyum. Java ve .NET ile sunucu ve masaüstü, React ile web, Flutter ve React Native ile mobil uygulamalar yazıyorum. Öne çıkan projelerim internet olmadan da çalışacak şekilde tasarlandı.",
+    ctaProjects: "Projeleri incele",
+    ctaCv: "CV'yi görüntüle",
+    showcaseLabel: "Öne çıkan projeler",
+    pause: "Geçişi durdur",
+    play: "Geçişi başlat",
+    photoAlt: "Atilla Mercimek",
   },
   sections: {
-    projects: { index: "01", title: "Seçili Projeler", subtitle: "Öne çıkan çalışmalar ve mühendislik kararları." },
-    about: { index: "02", title: "Nasıl Çalışıyorum", subtitle: "Kısa bir bakış." },
-    experience: { index: "03", title: "Deneyim", subtitle: "Rol, kurum ve odak alanları." },
-    skills: { index: "04", title: "Yetkinlikler", subtitle: "Alanlara göre araç seti." },
-    contact: { index: "05", title: "İletişim", subtitle: "Yeni fırsatlar ve iş birlikleri için." },
+    projects: { title: "Seçili projeler", subtitle: "Her biri belirli bir ihtiyaçtan çıktı. Sonuçlar, sınırlarıyla birlikte yazılı." },
+    about: { title: "Nasıl çalışıyorum", subtitle: "" },
+    experience: { title: "Deneyim ve eğitim", subtitle: "" },
+    skills: { title: "Kullandığım araçlar", subtitle: "" },
+    contact: { title: "İletişim", subtitle: "" },
   },
   projects: {
     problem: "Problem",
     solution: "Çözüm",
-    stack: "Stack",
+    stack: "Teknolojiler",
     viewProject: "Detaylar",
     github: "GitHub",
     overview: "Genel Bakış",
-    features: "Öne Çıkan Özellikler",
-    architecture: "Teknik Mimari",
-    decisions: "Mühendislik Kararları",
-    screenshots: "Ekran Görüntüleri",
-    limitations: "Kısıtlar",
-    future: "İyileştirme Fırsatları",
+    features: "Özellikler",
+    architecture: "Mimari",
+    decisions: "Kararlar",
+    screenshots: "Ekran görüntüleri",
+    limitations: "Sınırlar",
+    future: "Sıradaki adımlar",
     back: "Tüm projelere dön",
-    allTitle: "Tüm Projeler",
+    allTitle: "Tüm projeler",
     allSubtitle: "Portföydeki çalışmaların tamamı.",
     metaStars: "Stars",
     metaForks: "Forks",
     metaUpdated: "Son güncelleme",
     metaLanguage: "Dil",
-    independentNote: "Bağımsız yazılım mühendisliği çalışması",
+    independentNote: "Bağımsız çalışma",
     imageUnavailable: "Görsel yakında eklenecek",
+    results: "Ölçülen sonuçlar",
+    other: "Diğer projeler",
   },
   about: {
     paragraphs: [
-      "Yazılım mühendisliği geçmişimle gerçek dünyadaki süreçleri çalışan yazılımlara dönüştürmeye odaklanıyorum.",
-      "Web, mobil, backend, masaüstü sistemler ve bilgisayarlı görü alanlarında projeler geliştiriyorum.",
-      "Bir projede yalnızca arayüzü değil; veri modelini, iş akışını, kullanıcı deneyimini, backend mimarisini ve deployment sürecini birlikte düşünmeye çalışıyorum.",
+      "Önce işin sahada nasıl yürüdüğüne bakarım. Veri modelini, iş kurallarını ve ekranları buna göre kurarım.",
+      "Bir projeye sayı yazıyorsam ölçmüşümdür. Neyi henüz denemediğimi de yazarım.",
+      "Şu sıralar ağırlığım Java ve Spring Boot ile sunucu tarafı geliştirmede.",
     ],
   },
   experience: {
-    present: "Devam",
+    present: "Devam ediyor",
     current: "Güncel",
+    education: "Eğitim",
   },
   skills: {
     groups: {
-      frontend: "Frontend",
-      backend: "Backend",
-      mobile: "Mobile",
-      desktop: "Desktop",
-      computerVision: "Computer Vision",
-      data: "Data",
-      infrastructure: "Infrastructure",
+      backend: "Sunucu",
+      desktop: "Masaüstü",
+      frontend: "Web",
+      mobile: "Mobil",
+      computerVision: "Bilgisayarlı görü",
+      data: "Veri ve altyapı",
     },
   },
   contact: {
@@ -192,10 +194,10 @@ const tr: Dictionary = {
     message: "Mesajınız",
     send: "Gönder",
     sending: "Gönderiliyor…",
-    success: "Teşekkürler — mesajın bana ulaştı. En kısa sürede dönüş yapacağım.",
-    error: "Gönderilemedi. Doğrudan e-posta ile yazmayı dene.",
+    success: "Mesajınız bana ulaştı. En kısa sürede dönüş yapacağım.",
+    error: "Mesaj gönderilemedi. Doğrudan e-posta yazabilirsiniz:",
     emailCta: "E-posta gönder",
-    copyEmail: "Kopyala",
+    copyEmail: "Adresi kopyala",
     copied: "Kopyalandı",
     directMail: "Doğrudan yaz",
   },

@@ -6,12 +6,11 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getAllProjectSlugs, getProjectBySlug, t, tList } from "@/lib/data/projects";
 import { fetchGitHubRepoMeta } from "@/lib/github/fetch-repos";
 import { SITE_URL } from "@/lib/constants/site";
-import { formatIsoDate, safeHref } from "@/lib/utils/format";
+import { formatIsoDate } from "@/lib/utils/format";
 import Container from "@/app/components/Container";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
-import ProjectMedia from "@/app/components/ProjectMedia";
-import LeftSidebar from "@/app/components/LeftSidebar";
+import { Highlights, repoUrl } from "@/app/components/ProjectCard";
 
 export function generateStaticParams() {
   const slugs = getAllProjectSlugs();
@@ -52,14 +51,36 @@ export async function generateMetadata({
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  if (!children) return null;
   return (
-    <section className="py-8 md:py-10">
-      <h2 className="text-xs uppercase tracking-[0.14em] text-[var(--accent)] mb-3 md:mb-4">
-        {title}
-      </h2>
-      <div className="text-[var(--muted)] leading-[1.75] text-base">{children}</div>
+    <section className="reveal grid gap-x-12 gap-y-3 border-t border-[var(--border)] py-8 md:grid-cols-[14rem_minmax(0,1fr)]">
+      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+      <div className="max-w-[42rem] text-[var(--muted)]">{children}</div>
     </section>
+  );
+}
+
+function ListSection({ title, items }: { title: string; items: string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <Section title={title}>
+      <ul className="list-disc space-y-2 pl-5 marker:text-[var(--accent)]">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+function Figure({ src, caption, eager = false }: { src: string; caption: string; eager?: boolean }) {
+  return (
+    <figure>
+      <div className="frame">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={caption} className="block h-auto w-full" loading={eager ? "eager" : "lazy"} decoding="async" />
+      </div>
+      <figcaption className="mt-3 text-[0.95rem] text-[var(--muted)]">{caption}</figcaption>
+    </figure>
   );
 }
 
@@ -85,145 +106,77 @@ export default async function ProjectDetailPage({
   const decisions = tList(project.decisions, locale);
   const limitations = tList(project.limitations, locale);
   const future = tList(project.future, locale);
-  const github =
-    safeHref(meta?.url) ||
-    safeHref(project.githubUrl) ||
-    (project.githubRepo ? `https://github.com/${project.githubRepo}` : undefined);
+  const github = repoUrl(project);
+  const gallery = project.gallery ?? [];
+  const hasShot = project.image?.endsWith(".webp");
 
   return (
     <>
-      <LeftSidebar />
-      <Container className="!px-5 sm:!px-7 lg:!px-10">
+      <Container>
         <Navbar locale={locale} dict={dict} />
-        <main id="main-content" className="pt-2 pb-16 md:pb-24">
-          <Link
-            href={`/${locale}/#projects`}
-            className="inline-block text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-          >
-            ← {dict.projects.back}
+        <main id="main-content" className="pt-8 pb-20 md:pt-12 md:pb-28">
+          <Link href={`/${locale}/projects/`} className="link">
+            {dict.projects.back}
           </Link>
 
-          <header className="mt-8 md:mt-12 mb-8 md:mb-10 max-w-3xl">
-            <p className="text-xs tracking-[0.14em] uppercase text-[var(--muted)] mb-3">
-              {project.categories.join(" · ")}
-              {project.independent ? ` · ${dict.projects.independentNote}` : ""}
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-[1.15]">
-              {title}
-            </h1>
-            <p className="text-lg text-[var(--muted)] leading-relaxed mb-6">
-              {description}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <p className="text-sm text-[var(--muted)]">
-                <span className="text-[var(--text)]">{dict.projects.stack}:</span>{" "}
-                {project.technologies.join(" · ")}
-              </p>
-              {github && (
-                <a
-                  href={github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-[var(--text)] hover:text-[var(--accent)] transition-colors"
-                >
-                  {dict.projects.github} →
-                </a>
-              )}
-              <div className="lang-switch text-sm">
-                <Link href={`/tr/projects/${slug}/`} className={locale === "tr" ? "active" : ""}>
-                  TR
-                </Link>
-                <span aria-hidden>|</span>
-                <Link href={`/en/projects/${slug}/`} className={locale === "en" ? "active" : ""}>
-                  EN
-                </Link>
-              </div>
+          <header className="mt-10 mb-12 grid gap-x-12 gap-y-8 lg:grid-cols-12">
+            <div className="enter lg:col-span-8">
+              <h1 className="mb-5 text-[clamp(2.1rem,5vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.028em]">
+                {title}
+              </h1>
+              <p className="max-w-[42rem] text-xl leading-relaxed text-[var(--muted)]">{description}</p>
             </div>
+            <dl className="enter space-y-4 self-end lg:col-span-4">
+              <div>
+                <dt className="text-[0.95rem] text-[var(--muted)]">{dict.projects.stack}</dt>
+                <dd>{project.technologies.join(", ")}</dd>
+              </div>
+              {project.independent && <dd>{dict.projects.independentNote}</dd>}
+              {github && (
+                <dd>
+                  <a href={github} target="_blank" rel="noopener noreferrer" className="btn btn-small">
+                    {dict.projects.github}
+                  </a>
+                </dd>
+              )}
+            </dl>
           </header>
 
-          <div className="mb-12 md:mb-14">
-            <ProjectMedia
-              src={project.image}
-              alt={title}
-              fallbackLabel={dict.projects.imageUnavailable}
-              fit="contain"
-            />
-          </div>
+          {hasShot && project.image && (
+            <div className="enter mb-14 [--i:2]">
+              <Figure src={project.image} caption={t(project.imageCaption, locale) || title} eager />
+            </div>
+          )}
 
-          <div className="max-w-2xl divide-y divide-[var(--border)]">
-            {problem && (
-              <Section title={dict.projects.problem}>
-                <p>{problem}</p>
+          <div>
+            {project.highlights && (
+              <Section title={dict.projects.results}>
+                <div className="text-[var(--text)]">
+                  <Highlights project={project} locale={locale} />
+                </div>
               </Section>
             )}
-            {solution && (
-              <Section title={dict.projects.solution}>
-                <p>{solution}</p>
-              </Section>
-            )}
-            {features.length > 0 && (
-              <Section title={dict.projects.features}>
-                <ul className="space-y-3 list-disc pl-5 marker:text-[var(--accent)]">
-                  {features.map((f) => (
-                    <li key={f} className="pl-1.5">
-                      {f}
-                    </li>
+            {problem && <Section title={dict.projects.problem}>{problem}</Section>}
+            {solution && <Section title={dict.projects.solution}>{solution}</Section>}
+            <ListSection title={dict.projects.features} items={features} />
+            <ListSection title={dict.projects.architecture} items={architecture} />
+            <ListSection title={dict.projects.decisions} items={decisions} />
+            <ListSection title={dict.projects.limitations} items={limitations} />
+            <ListSection title={dict.projects.future} items={future} />
+            {gallery.length > 0 && (
+              <section className="border-t border-[var(--border)] py-8">
+                <h2 className="mb-6 text-xl font-semibold tracking-tight">{dict.projects.screenshots}</h2>
+                <div className={`grid gap-8 ${gallery.length > 1 ? "md:grid-cols-2" : "max-w-3xl"}`}>
+                  {gallery.map((shot) => (
+                    <Figure key={shot.src} src={shot.src} caption={t(shot.caption, locale)} />
                   ))}
-                </ul>
-              </Section>
-            )}
-            {architecture.length > 0 && (
-              <Section title={dict.projects.architecture}>
-                <ul className="space-y-3 list-disc pl-5 marker:text-[var(--accent)]">
-                  {architecture.map((f) => (
-                    <li key={f} className="pl-1.5">
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            )}
-            {decisions.length > 0 && (
-              <Section title={dict.projects.decisions}>
-                <ul className="space-y-3 list-disc pl-5 marker:text-[var(--accent)]">
-                  {decisions.map((f) => (
-                    <li key={f} className="pl-1.5">
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            )}
-            {limitations.length > 0 && (
-              <Section title={dict.projects.limitations}>
-                <ul className="space-y-3 list-disc pl-5 marker:text-[var(--accent)]">
-                  {limitations.map((f) => (
-                    <li key={f} className="pl-1.5">
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            )}
-            {future.length > 0 && (
-              <Section title={dict.projects.future}>
-                <ul className="space-y-3 list-disc pl-5 marker:text-[var(--accent)]">
-                  {future.map((f) => (
-                    <li key={f} className="pl-1.5">
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </Section>
+                </div>
+              </section>
             )}
 
             {meta && (
-              <section className="py-8 md:py-10">
-                <h2 className="text-xs uppercase tracking-[0.14em] text-[var(--accent)] mb-4">
-                  GitHub
-                </h2>
-                <div className="space-y-3 text-sm text-[var(--muted)]">
+              <Section title="GitHub">
+                <div className="space-y-1">
                   {meta.language && (
                     <p>
                       {dict.projects.metaLanguage}:{" "}
@@ -251,7 +204,7 @@ export default async function ProjectDetailPage({
                     </p>
                   )}
                 </div>
-              </section>
+              </Section>
             )}
           </div>
         </main>

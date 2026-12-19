@@ -7,34 +7,19 @@ interface SkillsProps {
 
 export default function Skills({ dict }: SkillsProps) {
   return (
-    <section id="skills" className="section scroll-mt-24" aria-labelledby="skills-heading">
-      <div className="section-index">
-        <span>{dict.sections.skills.index}</span>
-        <span>/ {dict.sections.skills.title}</span>
-      </div>
-      <h2
-        id="skills-heading"
-        className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2"
-      >
-        {dict.sections.skills.title}
-      </h2>
-      <p className="text-[var(--muted)] mb-8">{dict.sections.skills.subtitle}</p>
-
-      <div className="max-w-2xl">
+    <div id="skills" className="reveal">
+      <h2 className="section-title mb-6">{dict.sections.skills.title}</h2>
+      <dl>
         {skillGroups.map((group) => (
           <div
             key={group.id}
-            className="skill-group grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-6 items-baseline"
+            className="grid gap-x-6 border-t border-[var(--border)] py-3.5 sm:grid-cols-[10rem_minmax(0,1fr)]"
           >
-            <h3 className="text-sm font-semibold text-[var(--text)]">
-              {dict.skills.groups[group.id]}
-            </h3>
-            <p className="text-sm text-[var(--muted)] leading-relaxed">
-              {group.items.join(" · ")}
-            </p>
+            <dt className="font-semibold">{dict.skills.groups[group.id]}</dt>
+            <dd className="text-[var(--muted)]">{group.items.join(", ")}</dd>
           </div>
         ))}
-      </div>
-    </section>
+      </dl>
+    </div>
   );
 }

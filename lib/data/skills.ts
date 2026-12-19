@@ -1,11 +1,4 @@
-export type SkillGroupId =
-  | "frontend"
-  | "backend"
-  | "mobile"
-  | "desktop"
-  | "computerVision"
-  | "data"
-  | "infrastructure";
+export type SkillGroupId = "backend" | "frontend" | "mobile" | "desktop" | "computerVision" | "data";
 
 export interface SkillGroup {
   id: SkillGroupId;
@@ -13,32 +6,10 @@ export interface SkillGroup {
 }
 
 export const skillGroups: SkillGroup[] = [
-  {
-    id: "frontend",
-    items: ["React", "Next.js", "TypeScript", "JavaScript"],
-  },
-  {
-    id: "backend",
-    items: ["Node.js", "Express", "REST APIs"],
-  },
-  {
-    id: "mobile",
-    items: ["Flutter", "Dart", "Firebase / FCM", "Isar"],
-  },
-  {
-    id: "desktop",
-    items: ["C#", ".NET", "WinForms"],
-  },
-  {
-    id: "computerVision",
-    items: ["Python", "OpenCV", "YOLO", "Pose Estimation"],
-  },
-  {
-    id: "data",
-    items: ["PostgreSQL", "SQL Server", "SQL"],
-  },
-  {
-    id: "infrastructure",
-    items: ["Linux", "Nginx", "PM2", "Git"],
-  },
+  { id: "backend", items: ["Java", "Spring Boot", "ASP.NET Core", "Node.js", "FastAPI", "REST API"] },
+  { id: "desktop", items: ["C#", ".NET", "WPF", "WinForms"] },
+  { id: "frontend", items: ["React", "Next.js", "TypeScript"] },
+  { id: "mobile", items: ["Flutter", "React Native", "Expo"] },
+  { id: "computerVision", items: ["Python", "PyTorch", "OpenCV", "YOLO Pose"] },
+  { id: "data", items: ["PostgreSQL", "SQL Server", "Linux", "Nginx", "Git"] },
 ];

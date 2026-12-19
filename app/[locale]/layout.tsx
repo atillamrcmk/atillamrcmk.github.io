@@ -68,6 +68,8 @@ export default async function LocaleLayout({
     sameAs: [SOCIAL.github, SOCIAL.linkedin],
     email: SOCIAL.email,
     knowsAbout: [
+      "Java",
+      "Spring Boot",
       "Flutter",
       "React",
       "Next.js",

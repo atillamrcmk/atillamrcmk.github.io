@@ -33,8 +33,8 @@ export default function Navbar({ locale, dict }: NavbarProps) {
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const navItems = [
     { label: dict.nav.projects, href: isHome ? "#projects" : `/${locale}/#projects`, id: "projects" },
-    { label: dict.nav.about, href: isHome ? "#about" : `/${locale}/#about`, id: "about" },
     { label: dict.nav.experience, href: isHome ? "#experience" : `/${locale}/#experience`, id: "experience" },
+    { label: dict.nav.about, href: isHome ? "#about" : `/${locale}/#about`, id: "about" },
     { label: dict.nav.contact, href: isHome ? "#contact" : `/${locale}/#contact`, id: "contact" },
   ];
 
@@ -47,7 +47,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 12);
       if (!isHome) return;
-      const sections = ["projects", "about", "experience", "skills", "contact"];
+      const sections = ["projects", "experience", "about", "contact"];
       const scrollPos = window.scrollY + 180;
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -90,7 +90,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
       <header className="site-header">
         <div
           className={`site-header__bar transition-colors duration-300 ${
-            scrolled ? "site-header__bar--scrolled" : ""
+            scrolled || mobileMenuOpen ? "site-header__bar--scrolled" : ""
           }`}
         >
           <div className="container-x">
@@ -104,10 +104,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
                 className="flex items-center gap-3 no-underline shrink-0"
                 aria-label={dict.nav.home}
               >
-                <span className="grid h-9 w-9 place-items-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-sm font-bold tracking-wide text-[var(--text)]">
-                  {profile.initials}
-                </span>
-                <span className="hidden sm:block text-[0.95rem] font-semibold tracking-tight text-[var(--text)]">
+                <span className="font-display text-lg font-bold tracking-tight">
                   {profile.name}
                 </span>
               </Link>
@@ -120,16 +117,10 @@ export default function Navbar({ locale, dict }: NavbarProps) {
                       key={item.id}
                       href={item.href}
                       onClick={(e) => handleNavClick(e, item.href)}
-                      className={`relative py-1 text-sm font-medium transition-colors ${
-                        isActive
-                          ? "text-[var(--text)]"
-                          : "text-[var(--muted)] hover:text-[var(--text)]"
-                      }`}
+                      className="nav-link"
+                      aria-current={isActive}
                     >
                       {item.label}
-                      {isActive && (
-                        <span className="absolute -bottom-1 left-0 right-0 h-px bg-[var(--accent)]" />
-                      )}
                     </a>
                   );
                 })}
@@ -140,18 +131,18 @@ export default function Navbar({ locale, dict }: NavbarProps) {
                   <Link href={trHref} className={locale === "tr" ? "active" : ""} hrefLang="tr">
                     TR
                   </Link>
-                  <span aria-hidden>|</span>
+                  <span aria-hidden>/</span>
                   <Link href={enHref} className={locale === "en" ? "active" : ""} hrefLang="en">
                     EN
                   </Link>
                 </div>
-                <ThemeToggle />
+                <ThemeToggle label={`${dict.theme.light} / ${dict.theme.dark}`} />
                 {showCv && (
                   <a
                     href={cvUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-secondary !min-h-9 !px-3 text-sm"
+                    className="btn btn-small"
                     aria-label={dict.nav.cv}
                   >
                     {dict.nav.cv}
@@ -160,10 +151,10 @@ export default function Navbar({ locale, dict }: NavbarProps) {
               </div>
 
               <div className="flex items-center gap-2 md:hidden">
-                <ThemeToggle />
+                <ThemeToggle label={`${dict.theme.light} / ${dict.theme.dark}`} />
                 <button
                   type="button"
-                  className="grid h-10 w-10 place-items-center rounded-md border border-[var(--border)] bg-[var(--surface)]"
+                  className="icon-btn !text-[var(--text)]"
                   aria-label={mobileMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
                   aria-expanded={mobileMenuOpen}
                   onClick={() => setMobileMenuOpen((v) => !v)}
@@ -194,7 +185,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
 
             {mobileMenuOpen && (
               <div className="md:hidden pb-4 fade-in">
-                <div className="rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-3 space-y-1">
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 space-y-1">
                   {navItems.map((item) => (
                     <a
                       key={item.id}
@@ -203,7 +194,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
                         handleNavClick(e, item.href);
                         setMobileMenuOpen(false);
                       }}
-                      className="block rounded-md px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]"
+                      className="block rounded-md px-3 py-2.5 font-medium text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]"
                     >
                       {item.label}
                     </a>
@@ -213,7 +204,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
                       <Link href={trHref} className={locale === "tr" ? "active" : ""} hrefLang="tr">
                         TR
                       </Link>
-                      <span aria-hidden>|</span>
+                      <span aria-hidden>/</span>
                       <Link href={enHref} className={locale === "en" ? "active" : ""} hrefLang="en">
                         EN
                       </Link>
@@ -223,7 +214,7 @@ export default function Navbar({ locale, dict }: NavbarProps) {
                         href={cvUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn btn-secondary !min-h-9 text-sm"
+                        className="btn btn-small"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         {dict.nav.cv}
