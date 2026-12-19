@@ -27,7 +27,6 @@ const en: Dictionary = {
     showcaseLabel: "Featured projects",
     pause: "Pause slideshow",
     play: "Play slideshow",
-    photoAlt: "Atilla Mercimek",
   },
   sections: {
     projects: { title: "Selected projects", subtitle: "Each one started from a specific need. Results are listed together with their limits." },

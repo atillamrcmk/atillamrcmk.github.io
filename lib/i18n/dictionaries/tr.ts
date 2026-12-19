@@ -24,7 +24,6 @@ export type Dictionary = {
     showcaseLabel: string;
     pause: string;
     play: string;
-    photoAlt: string;
   };
   sections: {
     projects: { title: string; subtitle: string };
@@ -129,7 +128,6 @@ const tr: Dictionary = {
     showcaseLabel: "Öne çıkan projeler",
     pause: "Geçişi durdur",
     play: "Geçişi başlat",
-    photoAlt: "Atilla Mercimek",
   },
   sections: {
     projects: { title: "Seçili projeler", subtitle: "Her biri belirli bir ihtiyaçtan çıktı. Sonuçlar, sınırlarıyla birlikte yazılı." },

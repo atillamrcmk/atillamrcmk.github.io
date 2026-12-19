@@ -27,20 +27,10 @@ export default function Hero({ locale, dict }: HeroProps) {
     <section id="hero" className="pt-8 pb-10 md:pt-14" aria-labelledby="hero-heading">
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
         <div>
-          <div className="enter mb-7 flex items-center gap-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/portrait.webp"
-              alt={dict.hero.photoAlt}
-              width={56}
-              height={56}
-              className="h-14 w-14 rounded-full border border-[var(--border)] object-cover"
-            />
-            <p className="leading-snug">
-              <span className="block font-semibold">{SITE_NAME}</span>
-              <span className="text-[var(--muted)]">{dict.hero.label}</span>
-            </p>
-          </div>
+          <p className="enter mb-6 leading-snug">
+            <span className="block font-semibold">{SITE_NAME}</span>
+            <span className="text-[var(--muted)]">{dict.hero.label}</span>
+          </p>
 
           <h1
             id="hero-heading"
